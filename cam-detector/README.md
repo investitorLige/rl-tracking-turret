@@ -26,24 +26,19 @@ Do not substitute the generic ESP_EYE pin map.
 
 ## Build
 
-From the repository root, install the pinned ESP-IDF 5.5.1 SDK and build:
-
-```sh
-./scripts/setup-esp-idf.sh
-./scripts/build-cam-detector.sh
-```
-
-The SDK and its tools stay in the ignored `.tools/` directory. The first setup
-and component resolution require network access. See the root README for
-validation status. To use an independently installed ESP-IDF 5.5.x, run from
-`cam-detector/`:
+Install ESP-IDF 5.5.1, then run from the repository root:
 
 ```sh
 . /path/to/esp-idf/export.sh
-idf.py set-target esp32s3
-idf.py build
-idf.py size
+./cam-detector/configure.sh
+idf.py -C cam-detector build
+idf.py -C cam-detector size
 ```
+
+The script has ESP-IDF generate the ignored `cam-detector/sdkconfig` from
+`sdkconfig.defaults` on a fresh checkout. Rerunning it uses the existing
+`sdkconfig`. Use `./cam-detector/configure.sh --menuconfig` to edit local
+settings, including the receiver MAC.
 
 The first build needs network access for the managed components and model data.
 Top-level components are pinned: esp32-camera 2.1.3, pedestrian_detect 0.3.3,
@@ -97,7 +92,7 @@ expose the host serial device, so deployment must run in the host terminal.
 
 ## ESP-NOW tracking configuration
 
-From `cam-detector/`, activate ESP-IDF 5.5.1 and run `idf.py menuconfig`.
+With ESP-IDF active, run `./cam-detector/configure.sh --menuconfig` from the repository root.
 Under **Jarvis tracking sender**, set `CONFIG_JARVIS_RECEIVER_MAC` to the
 servo board's actual station MAC (`RECEIVER_MAC`, empty placeholder by default),
 `CONFIG_JARVIS_WIFI_CHANNEL` to 6, and confidence percent to 40.

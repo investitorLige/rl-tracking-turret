@@ -1,9 +1,9 @@
 //! Board wiring and linkage calibration must be supplied before enabling PWM.
 use crate::servo::controller::AxisConfig;
-pub const PEER_MAC: Option<[u8; 6]> = None;
+pub const PEER_MAC: Option<[u8; 6]> = Some([0xb8, 0x1f, 0x3f, 0xd1, 0xd7, 0x20]);
 pub const WIFI_CHANNEL: u8 = 6;
-pub const PAN_GPIO: Option<u8> = None;
-pub const TILT_GPIO: Option<u8> = None;
+pub const PAN_GPIO: Option<u8> = Some(11);
+pub const TILT_GPIO: Option<u8> = Some(12);
 // Initial travel is limited to one tested 100 us step on either side of home.
 // The angle scale is the observed approximate 15 degrees per step.
 pub const PAN: Option<AxisConfig> = Some(AxisConfig {
