@@ -1,0 +1,10 @@
+seed=19 before_mean_reward=-0.76025
+update=50 mean_reward=-0.44584 kl=0.00006
+update=100 mean_reward=-0.06480 kl=0.00008
+update=150 mean_reward=-0.02333 kl=0.00012
+update=200 mean_reward=0.03702 kl=0.00032
+update=250 mean_reward=0.05555 kl=0.00012
+after=0.05555 held_out_before=-0.57950 held_out_after=0.07016
+held_out_initial=Evaluation { mean_reward: -0.57950354, mean_error_squared: 0.5792512, mean_action_squared: 0.0 }
+held_out_learned=Evaluation { mean_reward: 0.0701563, mean_error_squared: 0.013384931, mean_action_squared: 0.0078495955 }
+held_out_pd=Evaluation { mean_reward: 0.0853147, mean_error_squared: 0.011195803, mean_action_squared: 0.0069162054 }

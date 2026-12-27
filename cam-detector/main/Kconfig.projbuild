@@ -1,0 +1,13 @@
+menu "Jarvis tracking sender"
+config JARVIS_RECEIVER_MAC
+    string "Servo receiver station MAC (empty disables transmission)"
+    default ""
+config JARVIS_WIFI_CHANNEL
+    int "ESP-NOW Wi-Fi channel"
+    range 1 14
+    default 6
+config JARVIS_CONFIDENCE_PERCENT
+    int "Person confidence threshold percent"
+    range 1 100
+    default 40
+endmenu
